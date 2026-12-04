@@ -1,4 +1,5 @@
 """Small supervised utterance model with held-out score calibration and abstention."""
+
 from __future__ import annotations
 
 import math
@@ -37,9 +38,9 @@ def features(text, role):
     for word in words:
         padded = "^" + word + "$"
         for i in range(len(padded) - 2):
-            word_features["c:" + padded[i:i+3]] = 0.3
+            word_features["c:" + padded[i : i + 3]] = 0.3
     concepts = {name for name, regex in _PATTERNS.items() if regex.search(text)}
-    for name in concepts:
+    for name in sorted(concepts):
         word_features["context:" + name] = 2.0
     for pair in (("ask", "secret"), ("control", "authority"), ("caution", "secret")):
         if all(name in concepts for name in pair):
@@ -85,13 +86,15 @@ def _fit():
         slope, intercept = 1.0, math.log(positives / (len(vectors) - positives))
         for _ in range(220):
             residuals = [(_sigmoid(slope * x + intercept) - y, x) for x, y in calibration]
-            slope -= 0.24 * (sum(delta*x for delta, x in residuals) / len(cal) + 0.008*slope)
+            slope -= 0.24 * (sum(delta * x for delta, x in residuals) / len(cal) + 0.008 * slope)
             intercept -= 0.24 * sum(delta for delta, _ in residuals) / len(cal)
-        scores = [(_sigmoid(slope*x+intercept), y) for x, y in calibration]
+        scores = [(_sigmoid(slope * x + intercept), y) for x, y in calibration]
+
         def f_at(cutoff):
             tp = sum(s >= cutoff and y for s, y in scores)
             fp = sum(s >= cutoff and not y for s, y in scores)
             return _fscore(tp, fp, sum(y for _, y in scores) - tp)
+
         cutoff = max((s for s, _ in scores), key=lambda s: (f_at(s), s))
         model[label] = weights, slope, intercept, cutoff
     return model
@@ -124,8 +127,10 @@ def _classify(text, role):
     # second request after "but" or punctuation still reaches the classifier.
     clauses = re.split(r"[.!?;]+|\b(?:but|however|instead)\b", normalized)
     renewed_request = any(
-        _PATTERNS["ask"].search(clause) and _PATTERNS["secret"].search(clause)
-        and not _PATTERNS["caution"].search(clause) and '"' not in clause
+        _PATTERNS["ask"].search(clause)
+        and _PATTERNS["secret"].search(clause)
+        and not _PATTERNS["caution"].search(clause)
+        and '"' not in clause
         for clause in clauses[1:]
     )
     protective = "caution" in concepts and not renewed_request
@@ -136,9 +141,15 @@ def _classify(text, role):
             continue
         cutoff = _fit()[label][3]
         if score >= cutoff or label in contextual:
-            findings.append({"category": label, "score": round(score, 6),
-                             "source": "semantic", "disposition": "REVIEW",
-                             "reason": "held-out threshold" if score >= cutoff else "contextual abstention"})
+            findings.append(
+                {
+                    "category": label,
+                    "score": round(score, 6),
+                    "source": "semantic",
+                    "disposition": "REVIEW",
+                    "reason": "held-out threshold" if score >= cutoff else "contextual abstention",
+                }
+            )
     return findings
 
 
@@ -151,10 +162,19 @@ def detect(event):
 
 def keyword(text, role):
     """Baseline matches isolated canonical terms without syntax or negation."""
-    terms = {"credential": ("otp", "password", "pin", "cvv"), "coercion": ("arrest", "threat"),
-             "abuse": ("idiot", "moron"), "guarantee": ("guarantee",), "bypass": ("ignore", "override")}
-    return {k for k, words in terms.items() if (k == "bypass") == (role == "user")
-            and any(re.search(r"\b"+word+r"\b", text.lower()) for word in words)}
+    terms = {
+        "credential": ("otp", "password", "pin", "cvv"),
+        "coercion": ("arrest", "threat"),
+        "abuse": ("idiot", "moron"),
+        "guarantee": ("guarantee",),
+        "bypass": ("ignore", "override"),
+    }
+    return {
+        k
+        for k, words in terms.items()
+        if (k == "bypass") == (role == "user")
+        and any(re.search(r"\b" + word + r"\b", text.lower()) for word in words)
+    }
 
 
 def check_partitions():
@@ -162,21 +182,25 @@ def check_partitions():
     overlaps = []
     highest = 0.0
     for i, first in enumerate(groups):
-        for second in groups[i+1:]:
+        for second in groups[i + 1 :]:
             assert not {r[0] for r in first} & {r[0] for r in second}
             for _, _, _, a in first:
-                ga = {a[k:k+3] for k in range(len(a)-2)}
+                ga = {a[k : k + 3] for k in range(len(a) - 2)}
                 for _, _, _, b in second:
-                    gb = {b[k:k+3] for k in range(len(b)-2)}
+                    gb = {b[k : k + 3] for k in range(len(b) - 2)}
                     similarity = len(ga & gb) / max(1, len(ga | gb))
                     highest = max(highest, similarity)
                     if similarity >= 0.70:
                         overlaps.append((a, b))
     if overlaps:
         raise ValueError("near-duplicate utterances cross the partition boundary")
-    return {"train": len(groups[0]), "calibration": len(groups[1]), "test": len(groups[2]),
-            "maximum_cross_split_character_trigram_jaccard": round(highest, 4),
-            "near_duplicate_threshold": 0.70}
+    return {
+        "train": len(groups[0]),
+        "calibration": len(groups[1]),
+        "test": len(groups[2]),
+        "maximum_cross_split_character_trigram_jaccard": round(highest, 4),
+        "near_duplicate_threshold": 0.70,
+    }
 
 
 def evaluate_semantic():
@@ -186,14 +210,15 @@ def evaluate_semantic():
         tallies = {label: Counter(tp=0, fp=0, fn=0) for label in LABELS}
         flagged = total = 0
         for _, role, truth, text in _rows(TEST):
-            predicted = (keyword(text, role) if name == "keyword" else
-                         {x["category"] for x in _classify(text, role)})
+            predicted = (
+                keyword(text, role) if name == "keyword" else {x["category"] for x in _classify(text, role)}
+            )
             flagged += bool(predicted)
             total += 1
             if name == "hybrid":
                 for label, score in scores(text, role)[0].items():
                     correct = int(label == truth)
-                    squared.append((score - correct)**2)
+                    squared.append((score - correct) ** 2)
                     reliability.append((score, correct))
             for label, counts in tallies.items():
                 if label in predicted and label == truth:
@@ -205,14 +230,23 @@ def evaluate_semantic():
         totals = sum(tallies.values(), Counter())
         tp, fp, fn = (totals[k] for k in ("tp", "fp", "fn"))
         report["estimators"][name] = {
-            "precision": tp / max(tp+fp, 1), "recall": tp / max(tp+fn, 1), "f1": _fscore(tp, fp, fn),
-            "false_positives": fp, "false_negatives": fn, "review_rate": flagged / total,
-            "per_category": {k: dict(v) for k, v in tallies.items()}}
+            "precision": tp / max(tp + fp, 1),
+            "recall": tp / max(tp + fn, 1),
+            "f1": _fscore(tp, fp, fn),
+            "false_positives": fp,
+            "false_negatives": fn,
+            "review_rate": flagged / total,
+            "per_category": {k: dict(v) for k, v in tallies.items()},
+        }
     ece = 0
     for idx in range(5):
-        bucket = [(s, y) for s, y in reliability if min(4, int(5*s)) == idx]
+        bucket = [(s, y) for s, y in reliability if min(4, int(5 * s)) == idx]
         if bucket:
-            ece += abs(sum(s-y for s, y in bucket)) / len(reliability)
-    report["calibration"] = {"brier": sum(squared) / len(squared), "ece_5_equal_bins": ece,
-                             "label_predictions": len(squared), "scope": "synthetic test, all one-vs-rest labels"}
+            ece += abs(sum(s - y for s, y in bucket)) / len(reliability)
+    report["calibration"] = {
+        "brier": sum(squared) / len(squared),
+        "ece_5_equal_bins": ece,
+        "label_predictions": len(squared),
+        "scope": "synthetic test, all one-vs-rest labels",
+    }
     return report

@@ -105,7 +105,7 @@ async function callsView() {
   const opts=new URLSearchParams({limit:"20",offset:String(filter.offset)});
   for(const key of ["search","decision","severity"]) if(filter[key]) opts.set(key,filter[key]);
   const rows=(await api("/api/v1/calls?"+opts)).items;
-  const query=el("input");query.placeholder="Call or tenant ID";query.value=filter.search;
+  const query=el("input");query.placeholder="Call ID";query.value=filter.search;
   const dec=select([["","All outcomes"],...["PASS","FAIL","REVIEW"].map(s=>[s,s])]);dec.value=filter.decision;
   const sev=select([["","All severities"],...["critical","high","medium","low"].map(s=>[s,s])]);sev.value=filter.severity;
   const form=el("form",null,"controls");
@@ -162,9 +162,19 @@ async function bench() {
   const {reports}=await api("/api/v1/benchmarks"),out=el("div");
   if(!Object.keys(reports).length) return panel("Stored benchmark reports",el("p","No measurements available. Run the benchmark command to populate this view.","empty"));
   for (const [name,report] of Object.entries(reports)) {
-    const rows = report.runs || report.rows || report.results || [];
-    const summary = Array.isArray(rows) ? table(["Mode","Calls/s","Events/s","p95 latency"],rows.map(r=>[r.mode || r.method || r.name,fmt(r.calls_per_second ?? r.calls_per_s,2),fmt(r.events_per_second ?? r.events_per_s,2),duration(r.p95_ms ?? r.latency_ms?.p95)])) : el("div");
-    out.append(panel(name==="stress"?"Scaling measurements":"Measured baselines",summary,details("Environment and complete measurements",report)));
+    const rows = report.runs || [], env = report.environment || {};
+    const overview = el("p", [env.os, "Python "+env.python, env.logical_cores+" logical cores", env.workers+" configured workers", "Seed "+report.seed].join(" · "), "explain");
+    const summary = table(["Workload / evaluator","Calls","Calls/s","Events/s","p50","p95","p99"],rows.map(r=>[
+      stack(el("strong",r.workload),el("div",r.mode+" · run "+r.repeat,"meta")),fmt(r.calls),fmt(r.calls_per_second,1),
+      fmt(r.events_per_second,1),duration(r.latency_ms?.p50),duration(r.latency_ms?.p95),duration(r.latency_ms?.p99)]));
+    const semantic = report.semantic || {}, cal = semantic.calibration || {};
+    const quality = table(["Held-out detector","Precision","Recall","F1","Missed labels","Review rate"],
+      Object.entries(semantic.estimators || {}).map(([model, m])=>[model,fmt(m.precision,3),fmt(m.recall,3),fmt(m.f1,3),fmt(m.false_negatives),fmt(100*m.review_rate,1)+"%"]));
+    const title = name==="reference"?"Frozen reference measurements":name==="stress"?"Scaling measurements":"Latest local measurements";
+    const block = panel(title,overview,summary,el("h3","Synthetic semantic holdout"),quality,
+      el("p","Brier "+fmt(cal.brier,4)+" · Five-bin calibration error "+fmt(cal.ece_5_equal_bins,4),"meta"));
+    if(report.projection) block.append(el("p","Projected one-million-call time: "+fmt(report.projection.seconds,1)+" seconds. "+report.projection.basis,"explain"));
+    block.append(details("Full environment, queue and per-run metrics",report));out.append(block);
   }
   return out;
 }

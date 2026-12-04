@@ -24,7 +24,7 @@ def execute(*args):
 def demo():
     from voxguard.cli import audit_file
     from voxguard.evaluation.scenarios import generate_calls
-    from voxguard.persistence.store import Store
+    from voxguard.persistence.store import Store, demo_database
     from voxguard.policies.rules import load_policy
     from voxguard.semantic.model import detect
 
@@ -40,7 +40,7 @@ def demo():
             audit_started = time.perf_counter()
             audited = audit_file(db, sample, output/"sample-audit.jsonl", trusted=True)
             audit_seconds = time.perf_counter()-audit_started
-    with closing(Store(output/"console.sqlite", policy, detect)) as console:
+    with closing(Store(demo_database(output, policy), policy, detect)) as console:
         for case in cases:
             console.ingest(case.events, trusted=True)
     reports = [json.loads(line) for line in (output/"sample-audit.jsonl").read_text(encoding="utf-8").splitlines()]

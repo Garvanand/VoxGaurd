@@ -19,9 +19,11 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.datastructures import Headers
 from starlette.concurrency import run_in_threadpool
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from voxguard.evaluation.scenarios import FAMILIES, generate_calls
-from voxguard.persistence.store import Store
+from voxguard.ingestion.files import InputError, decode
+from voxguard.persistence.store import Store, demo_database
 from voxguard.pipeline.workers import Pipeline
 from voxguard.policies.rules import load_policy
 from voxguard.semantic.model import detect
@@ -65,6 +67,10 @@ class RequestBoundary:
                         break
         except TimeoutError:
             return await reject(408, "Request body timed out.")
+        try:
+            decode(bytes(data), "HTTP request")
+        except InputError:
+            return await reject(422, "Malformed JSON, duplicate fields or non-finite number.")
 
         async def replay():
             nonlocal data
@@ -90,7 +96,7 @@ class ScenarioBatch(BaseModel):
 
 def create_app(db_path=None, policy_path=None, benchmark_dir=None, runtime_token=None, workers=2, queue_size=16):
     policy = load_policy(policy_path)
-    database = Path(db_path or os.environ.get("VOXGUARD_DB", ROOT / "artifacts/console.sqlite"))
+    database = Path(db_path or os.environ.get("VOXGUARD_DB") or demo_database(ROOT / "artifacts", policy))
     results = Path(benchmark_dir or ROOT / "benchmarks/results")
     token = runtime_token or os.environ.get("VOXGUARD_RUNTIME_TOKEN")
 
@@ -111,6 +117,7 @@ def create_app(db_path=None, policy_path=None, benchmark_dir=None, runtime_token
 
     app = FastAPI(title="VoxGuard", version="1.0.0", lifespan=lifespan, docs_url=None, redoc_url=None)
     app.add_middleware(RequestBoundary)
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1"], www_redirect=False)
 
     @app.exception_handler(RequestValidationError)
     async def invalid_request(request, exc):
@@ -190,7 +197,7 @@ def create_app(db_path=None, policy_path=None, benchmark_dir=None, runtime_token
     @app.get("/api/v1/benchmarks")
     def benchmarks():
         reports = {}
-        for name in ("latest", "stress"):
+        for name in ("reference", "latest", "stress"):
             path = results / (name + ".json")
             if path.is_file():
                 reports[name] = json.loads(path.read_text(encoding="utf-8"))

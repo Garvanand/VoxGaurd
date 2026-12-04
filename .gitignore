@@ -11,6 +11,8 @@ dist/
 *.sqlite*
 *.db*
 *.key
+.env
+.env.*
 artifacts/*
 !artifacts/sample-summary.json
 !artifacts/test-summary.txt

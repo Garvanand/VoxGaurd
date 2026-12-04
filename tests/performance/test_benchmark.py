@@ -1,7 +1,8 @@
 import csv
 import json
 
-from voxguard.evaluation.benchmark import run_benchmarks
+from voxguard.evaluation.benchmark import measure_durable, run_benchmarks
+from voxguard.policies.rules import load_policy
 
 
 def test_metrics_export_and_real_acknowledgements(tmp_path):
@@ -15,6 +16,13 @@ def test_metrics_export_and_real_acknowledgements(tmp_path):
         assert 0 <= row["latency_ms"]["p50"] <= row["latency_ms"]["p99"]
         if row["queue"]:
             assert row["queue"]["completed"] == row["persistence"]["total_calls"] == 4
-    assert json.loads((tmp_path/"latest.json").read_text(encoding="utf-8"))["runs"] == rows
-    with (tmp_path/"latest.csv").open(encoding="utf-8") as stream:
+    assert json.loads((tmp_path / "latest.json").read_text(encoding="utf-8"))["runs"] == rows
+    with (tmp_path / "latest.csv").open(encoding="utf-8") as stream:
         assert len(list(csv.DictReader(stream))) == len(rows)
+
+
+def test_durable_scale_counts_final_partial_batch(tmp_path):
+    row = measure_durable(tmp_path / "records.sqlite", load_policy(), seed=31, calls=13, batch_size=4)
+    assert row["persistence"]["committed_batches"] == 4
+    assert row["persistence"]["total_calls"] == row["calls"] == 13
+    assert row["quality"]["matrix"] and row["observed_structured_false_passes"] == 0

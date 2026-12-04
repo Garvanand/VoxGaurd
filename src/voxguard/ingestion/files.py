@@ -22,15 +22,18 @@ def _unique(pairs):
 
 
 def decode(data, location):
+    def reject_constant(_):
+        raise InputError("non-finite numeric constant")
     try:
-        return json.loads(data.decode("utf-8-sig"), object_pairs_hook=_unique)
+        return json.loads(data.decode("utf-8-sig"), object_pairs_hook=_unique, parse_constant=reject_constant)
     except (ValueError, UnicodeError, RecursionError) as exc:
-        raise InputError(f"{location}: invalid UTF-8 JSON or duplicate fields") from exc
+        raise InputError(f"{location}: invalid UTF-8 JSON, non-finite constant or duplicate fields") from exc
 
 
 def read_jsonl(path):
     with Path(path).open("rb") as stream:
         line_number = 0
+        found = False
         while line := stream.readline(MAX_LINE + 1):
             line_number += 1
             if len(line) > MAX_LINE:
@@ -40,7 +43,10 @@ def read_jsonl(path):
             item = decode(line, f"line {line_number}")
             if not isinstance(item, dict):
                 raise InputError(f"line {line_number}: expected an event object")
+            found = True
             yield item
+        if not found:
+            raise InputError("JSONL input contains no event objects")
 
 
 def read_json(path):
@@ -50,7 +56,9 @@ def read_json(path):
         raise InputError(f"JSON file exceeds {MAX_BATCH_FILE} bytes; use JSONL")
     items = decode(data, "JSON file")
     if isinstance(items, dict):
+        if "events" in items and set(items) != {"events"}:
+            raise InputError("batch wrapper accepts only the events field")
         items = items.get("events", [items])
-    if not isinstance(items, list) or not all(isinstance(item, dict) for item in items):
-        raise InputError("expected an event, event array or object containing an events array")
+    if not isinstance(items, list) or not items or not all(isinstance(item, dict) for item in items):
+        raise InputError("expected an event, nonempty event array or object containing an events array")
     yield from items

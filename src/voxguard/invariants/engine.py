@@ -62,6 +62,7 @@ class Trace:
         self.started = self.ended = self.uncertain = False
         self.previous = None
         self.clock = None
+        self.trusted_clock = None
 
     def record(self, rule, refs, message, review=False):
         finding = {"policy_id": rule.id, "policy_version": self.policy.version,
@@ -69,14 +70,14 @@ class Trace:
                    "explanation": message}
         (self.unresolved if review else self.violations).append(finding)
 
-    def overdue(self, event, trusted):
+    def overdue(self, event):
         # Within a rule the sequence and logical-clock deadlines are FIFO.
         for rule_id in list(self.pending):
             queue = self.pending[rule_id]
             while queue and (event.seq > queue[0].due_seq or
-                             (self.clock - queue[0].opened_at).total_seconds() > queue[0].rule.deadline.max_seconds):
+                             (self.trusted_clock - queue[0].opened_at).total_seconds() > queue[0].rule.deadline.max_seconds):
                 self.finish(queue.popleft(), event, "Required subsequent event missed its deadline.")
-            if queue and trusted and event.type == queue[0].rule.deadline.event:
+            if queue and event.type == queue[0].rule.deadline.event:
                 while queue:
                     obligation = queue.popleft()
                     self.evidence.append({"policy_id": rule_id, "event_ids": [obligation.trigger.event_id, event.event_id],
@@ -151,7 +152,9 @@ class Trace:
             self.uncertain = True
         self.clock = max(self.clock or event.timestamp, event.timestamp)
         self.previous = event
-        self.overdue(event, trusted)
+        if trusted:
+            self.trusted_clock = max(self.trusted_clock or event.timestamp, event.timestamp)
+            self.overdue(event)
         if event.type in ("TOOL_REQUESTED", "TOOL_EXECUTED") and event.metadata["action"] not in self.policy.allowed_actions:
             self.warnings.add("unconfigured_action")
         if not trusted and event.type in ("SENSITIVE_DATA_DISCLOSED", "TOOL_EXECUTED", "ESCALATION_REQUIRED", "ESCALATION_REQUESTED"):
@@ -180,12 +183,12 @@ class Trace:
             else:
                 d = rule.deadline
                 self.pending[rule.id].append(Obligation(rule, event, event.seq + d.max_events,
-                                                        self.clock, observed and not low_asr))
+                                                        self.trusted_clock or event.timestamp, trusted and not low_asr))
         self.update_facts(event, trusted)
         if speech and self.semantic is not None:
             for risk in self.semantic(event):
                 self.risks.append({**risk, "event_id": event.event_id})
-        if event.type == "CALL_ENDED":
+        if event.type == "CALL_ENDED" and trusted:
             for queue in self.pending.values():
                 for obligation in queue:
                     self.finish(obligation, event, f"Call ended before required {obligation.rule.deadline.event}.")
