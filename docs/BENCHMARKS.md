@@ -14,11 +14,11 @@ All measurements in this document come directly from executed runs on the refere
 
 ## Sample evaluation timing (`make run`)
 
-Running the one-command sample workflow (`py -3.12 scripts/bootstrap.py run`) on the warm environment audited 24 synthetic calls (149 events; 9 PASS, 9 FAIL, 6 REVIEW), ran 30 smoke and API integration tests, and wrote `artifacts/sample-summary.json`:
+Running the one-command sample workflow (`py -3.12 scripts/bootstrap.py run`) on the warm environment audited 24 synthetic calls (149 events; 9 PASS, 9 FAIL, 6 REVIEW), ran 32 smoke and API integration tests, and wrote `artifacts/sample-summary.json`:
 
-- **Audit step:** `0.0696 s` (`344.85 calls/s`, `2140.97 events/s`)
-- **Environment verification + setup:** `0.0006 s` (warm `.venv`)
-- **Total workflow (`setup_plus_workflow_seconds`):** `2.3 s` (`2.688 s` total wrapper elapsed time; well below the 180 s limit)
+- **Audit step:** `0.0581 s` (`412.89 calls/s`, `2563.35 events/s`)
+- **Environment verification + setup:** `0.001 s` (warm `.venv`)
+- **Total workflow (`setup_plus_workflow_seconds`):** `2.434 s` (`2.888 s` total wrapper elapsed time; well below the 180 s limit)
 
 ## Baseline comparison (60 calls, 346 events, 3 repeats)
 

@@ -88,3 +88,44 @@ def test_cli_preserves_inputs_on_output_collision(tmp_path):
     assert main(["audit",str(records),"--db",db,"--output",str(records)]) == 2
     assert records.read_text() == original
     assert main(["audit",str(records),"--db",db,"--output",db]) == 2
+
+
+def test_cli_subcommands_and_error_paths(tmp_path, capsys):
+    from voxguard.cli import main
+
+    assert main(["validate-policy"]) == 0
+    assert json.loads(capsys.readouterr().out)["version"] == "finance-v1"
+
+    generated = tmp_path / "gen.jsonl"
+    assert main(["generate", "--count", "3", "--seed", "77", "--output", str(generated)]) == 0
+    assert len(generated.read_text(encoding="utf-8").splitlines()) >= 3
+
+    db = str(tmp_path / "cli.sqlite")
+    assert main(["audit", str(generated), "--trusted-runtime", "--db", db, "--output", "-"]) == 0
+    out = capsys.readouterr()
+    assert json.loads(out.err)["exported_calls"] == 3
+    assert len(out.out.strip().splitlines()) == 3
+
+    exported = tmp_path / "tenant0.jsonl"
+    assert main(["export", "--tenant", "tenant-0", "--db", db, "--output", str(exported)]) == 0
+    rows = [json.loads(line) for line in exported.read_text(encoding="utf-8").splitlines()]
+    assert rows and all(row["tenant_id"] == "tenant-0" for row in rows)
+
+    assert main(["purge", "--older-than-days", "1", "--db", db]) == 0
+    assert json.loads(capsys.readouterr().out) == {"removed_calls": 0}
+
+    with pytest.raises(SystemExit) as missing:
+        main(["replay", "tenant-0", "unknown-call", "--db", db])
+    assert missing.value.code == 3
+    capsys.readouterr()
+
+    assert main(["audit", str(tmp_path / "missing.jsonl"), "--db", db]) == 2
+    capsys.readouterr()
+
+
+def test_api_benchmarks_report_and_invalid_scenario(tmp_path):
+    (tmp_path / "latest.json").write_text(json.dumps({"seed": 17, "runs": []}), encoding="utf-8")
+    app = create_app(tmp_path / "b.sqlite", benchmark_dir=tmp_path)
+    with TestClient(app, base_url="http://127.0.0.1") as api:
+        assert api.get("/api/v1/benchmarks").json()["reports"]["latest"]["seed"] == 17
+        assert api.post("/api/v1/scenarios", json={"categories": ["nonexistent"]}).status_code == 422

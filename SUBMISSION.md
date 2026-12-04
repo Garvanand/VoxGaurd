@@ -22,12 +22,12 @@ The pipeline flows: bounded parsers (`read_jsonl` 64 KiB/line, `RequestBoundary`
 
 ## 5. Invariants, Concurrency & Edge Conditions
 
-Fourteen safety invariants (`INV-01`–`INV-14`) enforce verification-before-disclosure, revocation-sensitive consent, dual financial authority, quote/negation-aware credential protection, temporal deadlines, prompt-injection resistance, idempotent retries, deterministic replay, fail-safe aggregation, and tenant/call isolation. Bounded keyed FIFO async shard queues (`Pipeline`) preserve per-call ordering with explicit backpressure, optimistic revision checks, and at-least-once retry semantics. Verified via 63 tests (91% branch coverage), including 1,296-trace exhaustive short-trace oracle checks, Hypothesis property tests, and fault-injection recovery tests.
+Fourteen safety invariants (`INV-01`–`INV-14`) enforce verification-before-disclosure, revocation-sensitive consent, dual financial authority, quote/negation-aware credential protection, temporal deadlines, prompt-injection resistance, idempotent retries, deterministic replay, fail-safe aggregation, and tenant/call isolation. Bounded keyed FIFO async shard queues (`Pipeline`) preserve per-call ordering with explicit backpressure, optimistic revision checks, and at-least-once retry semantics. Verified via 65 tests (93% branch coverage), including 1,296-trace exhaustive short-trace oracle checks, Hypothesis property tests, and fault-injection recovery tests.
 
 ## 6. Empirical Benchmarks & Performance Metrics
 
 Measured on Windows 11, CPython 3.12.0, Intel 12-logical-core CPU, 11.71 GiB RAM, seed `17`, `finance-v1`:
-- **One-command demo (`make run`):** 24 calls (149 events) + 30 smoke tests completed in `2.688 s` (budget: 180 s).
+- **One-command demo (`make run`):** 24 calls (149 events) + 32 smoke tests completed in `2.888 s` (budget: 180 s).
 - **60-call baselines (median of 3):** `keyword` `2186.9 calls/s` (`F1 0.188`); `sequential` `2176.8 calls/s` (`F1 1.000`); `streaming` `63.3 calls/s`; `hybrid` `92.0 calls/s` (`p95 121.1–148.3 ms`).
 - **100,000-call engine (`scale-engine`):** `178.97 s` (`558.7 calls/s`, `2895.9 events/s`, `p95 4.71 ms`, RSS `50.89 MB`, `0` structured false passes).
 - **100,000-call durable WAL (`scale-durable`, 64-call batches):** `276.29 s` (`361.9 calls/s`, `1875.9 events/s`, `p95 321.91 ms`). One million calls extrapolate to `2,762.9 s`.

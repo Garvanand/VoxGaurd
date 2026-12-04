@@ -36,7 +36,7 @@ docker run --rm --network none voxguard
 
 ### Actual Sample Output (`py -3.12 scripts/bootstrap.py run`)
 
-On the reference environment (Windows 11, CPython 3.12.0, warm `.venv`), `bootstrap.py run` audited 24 synthetic calls (149 events), ran 30 smoke and API tests (`30 passed`), wrote `artifacts/sample-audit.jsonl` and `artifacts/sample-summary.json`, and terminated in **2.688 seconds** (budget: 180 seconds):
+On the reference environment (Windows 11, CPython 3.12.0, warm `.venv`), `bootstrap.py run` audited 24 synthetic calls (149 events), ran 32 smoke and API tests (`32 passed`), wrote `artifacts/sample-audit.jsonl` and `artifacts/sample-summary.json`, and terminated in **2.888 seconds** (budget: 180 seconds):
 
 ```json
 {
@@ -45,12 +45,12 @@ On the reference environment (Windows 11, CPython 3.12.0, warm `.venv`), `bootst
   "decisions": { "PASS": 9, "FAIL": 9, "REVIEW": 6 },
   "seed": 17,
   "policy_version": "finance-v1",
-  "audit_seconds": 0.0696,
-  "calls_per_second": 344.85,
-  "events_per_second": 2140.97,
-  "environment_setup_seconds": 0.0006,
+  "audit_seconds": 0.0581,
+  "calls_per_second": 412.89,
+  "events_per_second": 2563.35,
+  "environment_setup_seconds": 0.001,
   "new_environment": false,
-  "setup_plus_workflow_seconds": 2.3
+  "setup_plus_workflow_seconds": 2.434
 }
 ```
 
