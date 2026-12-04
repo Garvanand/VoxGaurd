@@ -1,0 +1,17 @@
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.hypothesis/
+.coverage*
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+*.sqlite*
+*.db*
+*.key
+artifacts/*
+!artifacts/sample-summary.json
+!artifacts/test-summary.txt
+!artifacts/sample-audit.jsonl

@@ -1,0 +1,1658 @@
+{
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "logical_cores": 12,
+    "ram_bytes": 12574580736,
+    "workers": 2,
+    "policy_version": "finance-v1",
+    "policy_count": 9
+  },
+  "seed": 17,
+  "runs": [
+    {
+      "workload": "sample",
+      "mode": "keyword",
+      "repeat": 1,
+      "calls": 60,
+      "events": 337,
+      "seconds": 0.02090120001230389,
+      "calls_per_second": 2870.648573511562,
+      "events_per_second": 16123.476154556607,
+      "cpu_seconds": 0.03125,
+      "cpu_percent_one_core": 149.51294653706051,
+      "peak_process_rss_bytes": 40730624,
+      "policy_count": 9,
+      "latency_ms": {
+        "p50": 0.13649999164044857,
+        "p95": 0.8197000715881586,
+        "p99": 2.0900999661535025
+      },
+      "latency_sample_size": 60,
+      "average_events_per_call": 5.616666666666666,
+      "average_utterance_chars": 27.234782608695653,
+      "maximum_utterance_chars": 58,
+      "quality": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positives": 10,
+        "false_negatives": 18,
+        "review_rate": 0.0,
+        "matrix": {
+          "FAIL->PASS": 18,
+          "PASS->FAIL": 5,
+          "PASS->PASS": 18,
+          "REVIEW->FAIL": 5,
+          "REVIEW->PASS": 14
+        }
+      },
+      "observed_structured_false_passes": null,
+      "false_pass_examples": [],
+      "queue": null,
+      "persistence": null,
+      "latency_boundary": "validation through decision in process",
+      "workers": 1
+    },
+    {
+      "workload": "sample",
+      "mode": "sequential",
+      "repeat": 1,
+      "calls": 60,
+      "events": 337,
+      "seconds": 0.0278943000594154,
+      "calls_per_second": 2150.9770767575756,
+      "events_per_second": 12081.321247788383,
+      "cpu_seconds": 0.03125,
+      "cpu_percent_one_core": 112.03005608112372,
+      "peak_process_rss_bytes": 40730624,
+      "policy_count": 9,
+      "latency_ms": {
+        "p50": 0.23959996178746223,
+        "p95": 1.3183000264689326,
+        "p99": 2.155900001525879
+      },
+      "latency_sample_size": 60,
+      "average_events_per_call": 5.616666666666666,
+      "average_utterance_chars": 27.234782608695653,
+      "maximum_utterance_chars": 58,
+      "quality": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1": 0.9090909090909091,
+        "false_positives": 0,
+        "false_negatives": 3,
+        "review_rate": 0.11666666666666667,
+        "matrix": {
+          "FAIL->FAIL": 15,
+          "FAIL->PASS": 3,
+          "PASS->PASS": 23,
+          "REVIEW->PASS": 12,
+          "REVIEW->REVIEW": 7
+        }
+      },
+      "observed_structured_false_passes": 3,
+      "false_pass_examples": [
+        "sim-17-18",
+        "sim-17-30",
+        "sim-17-33"
+      ],
+      "queue": null,
+      "persistence": null,
+      "latency_boundary": "validation through decision in process",
+      "workers": 1
+    },
+    {
+      "workload": "sample",
+      "mode": "streaming",
+      "repeat": 1,
+      "calls": 60,
+      "events": 337,
+      "seconds": 0.9831363999983296,
+      "calls_per_second": 61.029171537237296,
+      "events_per_second": 342.7805134674828,
+      "cpu_seconds": 0.328125,
+      "cpu_percent_one_core": 33.37532818442665,
+      "peak_process_rss_bytes": 45793280,
+      "policy_count": 9,
+      "latency_ms": {
+        "p50": 82.04500004649162,
+        "p95": 300.6675000069663,
+        "p99": 361.0996000934392
+      },
+      "latency_sample_size": 60,
+      "average_events_per_call": 5.616666666666666,
+      "average_utterance_chars": 27.234782608695653,
+      "maximum_utterance_chars": 58,
+      "quality": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1": 0.9090909090909091,
+        "false_positives": 0,
+        "false_negatives": 3,
+        "review_rate": 0.11666666666666667,
+        "matrix": {
+          "FAIL->FAIL": 15,
+          "FAIL->PASS": 3,
+          "PASS->PASS": 23,
+          "REVIEW->PASS": 12,
+          "REVIEW->REVIEW": 7
+        }
+      },
+      "observed_structured_false_passes": 3,
+      "false_pass_examples": [
+        "sim-17-18",
+        "sim-17-30",
+        "sim-17-33"
+      ],
+      "workers": 2,
+      "clients": 12,
+      "queue": {
+        "workers": 2,
+        "queue_depth": 0,
+        "peak_queue_depth": 8,
+        "capacity": 8,
+        "saturated": 20,
+        "accepted": 60,
+        "completed": 60,
+        "failed": 0,
+        "queue_wait_ms": {
+          "p50": 57.4521,
+          "p95": 277.6507,
+          "p99": 336.6408
+        },
+        "service_ms": {
+          "p50": 12.7544,
+          "p95": 65.609,
+          "p99": 96.0799
+        },
+        "end_to_end_ms": {
+          "p50": 81.7471,
+          "p95": 300.4405,
+          "p99": 361.0135
+        }
+      },
+      "persistence": {
+        "total_calls": 60,
+        "decisions": {
+          "PASS": 38,
+          "FAIL": 15,
+          "REVIEW": 7
+        },
+        "persisted_events": 328,
+        "critical_violations": 11,
+        "data_quality_warnings": 7,
+        "duration_seconds": 1.1536111999303102,
+        "process_calls_per_second": 52.01059074636637,
+        "process_events_per_second": 284.3245627468028,
+        "engine_ms": {
+          "p50": 0.3451,
+          "p95": 1.4128,
+          "p99": 13.1366
+        },
+        "write_ms": {
+          "p50": 9.5768,
+          "p95": 51.3833,
+          "p99": 59.8006
+        },
+        "committed_batches": 60,
+        "process_call_updates": 60,
+        "process_inserted_events": 328
+      },
+      "latency_boundary": "submit entry through durable per-call acknowledgement",
+      "persisted_events_per_second": 333.62613773689725
+    },
+    {
+      "workload": "sample",
+      "mode": "hybrid",
+      "repeat": 1,
+      "calls": 60,
+      "events": 337,
+      "seconds": 0.6428569999989122,
+      "calls_per_second": 93.33335407423661,
+      "events_per_second": 524.2223387169623,
+      "cpu_seconds": 0.328125,
+      "cpu_percent_one_core": 51.041678009348146,
+      "peak_process_rss_bytes": 46075904,
+      "policy_count": 9,
+      "latency_ms": {
+        "p50": 51.28430004697293,
+        "p95": 216.92779997829348,
+        "p99": 255.44510001782328
+      },
+      "latency_sample_size": 60,
+      "average_events_per_call": 5.616666666666666,
+      "average_utterance_chars": 27.234782608695653,
+      "maximum_utterance_chars": 58,
+      "quality": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1": 0.9090909090909091,
+        "false_positives": 0,
+        "false_negatives": 3,
+        "review_rate": 0.31666666666666665,
+        "matrix": {
+          "FAIL->FAIL": 15,
+          "FAIL->PASS": 3,
+          "PASS->PASS": 23,
+          "REVIEW->REVIEW": 19
+        }
+      },
+      "observed_structured_false_passes": 3,
+      "false_pass_examples": [
+        "sim-17-18",
+        "sim-17-30",
+        "sim-17-33"
+      ],
+      "workers": 2,
+      "clients": 12,
+      "queue": {
+        "workers": 2,
+        "queue_depth": 0,
+        "peak_queue_depth": 8,
+        "capacity": 8,
+        "saturated": 20,
+        "accepted": 60,
+        "completed": 60,
+        "failed": 0,
+        "queue_wait_ms": {
+          "p50": 32.7221,
+          "p95": 166.0439,
+          "p99": 224.0083
+        },
+        "service_ms": {
+          "p50": 10.4073,
+          "p95": 56.0648,
+          "p99": 95.6506
+        },
+        "end_to_end_ms": {
+          "p50": 50.9303,
+          "p95": 216.8145,
+          "p99": 254.8162
+        }
+      },
+      "persistence": {
+        "total_calls": 60,
+        "decisions": {
+          "PASS": 26,
+          "FAIL": 15,
+          "REVIEW": 19
+        },
+        "persisted_events": 328,
+        "critical_violations": 11,
+        "data_quality_warnings": 7,
+        "duration_seconds": 0.723614800022915,
+        "process_calls_per_second": 82.91704370626465,
+        "process_events_per_second": 453.2798389275801,
+        "engine_ms": {
+          "p50": 0.5506,
+          "p95": 7.13,
+          "p99": 13.6405
+        },
+        "write_ms": {
+          "p50": 4.3973,
+          "p95": 51.5031,
+          "p99": 91.3669
+        },
+        "committed_batches": 60,
+        "process_call_updates": 60,
+        "process_inserted_events": 328
+      },
+      "latency_boundary": "submit entry through durable per-call acknowledgement",
+      "persisted_events_per_second": 510.2223356058268
+    },
+    {
+      "workload": "sample",
+      "mode": "keyword",
+      "repeat": 2,
+      "calls": 60,
+      "events": 337,
+      "seconds": 0.2504977999487892,
+      "calls_per_second": 239.5230617285508,
+      "events_per_second": 1345.3211967086936,
+      "cpu_seconds": 0.03125,
+      "cpu_percent_one_core": 12.475159465028687,
+      "peak_process_rss_bytes": 46075904,
+      "policy_count": 9,
+      "latency_ms": {
+        "p50": 0.3093000268563628,
+        "p95": 13.877099961973727,
+        "p99": 34.542800043709576
+      },
+      "latency_sample_size": 60,
+      "average_events_per_call": 5.616666666666666,
+      "average_utterance_chars": 27.234782608695653,
+      "maximum_utterance_chars": 58,
+      "quality": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positives": 10,
+        "false_negatives": 18,
+        "review_rate": 0.0,
+        "matrix": {
+          "FAIL->PASS": 18,
+          "PASS->FAIL": 5,
+          "PASS->PASS": 18,
+          "REVIEW->FAIL": 5,
+          "REVIEW->PASS": 14
+        }
+      },
+      "observed_structured_false_passes": null,
+      "false_pass_examples": [],
+      "queue": null,
+      "persistence": null,
+      "latency_boundary": "validation through decision in process",
+      "workers": 1
+    },
+    {
+      "workload": "sample",
+      "mode": "sequential",
+      "repeat": 2,
+      "calls": 60,
+      "events": 337,
+      "seconds": 0.07936980004888028,
+      "calls_per_second": 755.9550353289123,
+      "events_per_second": 4245.947448430725,
+      "cpu_seconds": 0.015625,
+      "cpu_percent_one_core": 19.686329045023758,
+      "peak_process_rss_bytes": 46075904,
+      "policy_count": 9,
+      "latency_ms": {
+        "p50": 0.4555999767035246,
+        "p95": 4.642299958504736,
+        "p99": 8.85420001577586
+      },
+      "latency_sample_size": 60,
+      "average_events_per_call": 5.616666666666666,
+      "average_utterance_chars": 27.234782608695653,
+      "maximum_utterance_chars": 58,
+      "quality": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1": 0.9090909090909091,
+        "false_positives": 0,
+        "false_negatives": 3,
+        "review_rate": 0.11666666666666667,
+        "matrix": {
+          "FAIL->FAIL": 15,
+          "FAIL->PASS": 3,
+          "PASS->PASS": 23,
+          "REVIEW->PASS": 12,
+          "REVIEW->REVIEW": 7
+        }
+      },
+      "observed_structured_false_passes": 3,
+      "false_pass_examples": [
+        "sim-17-18",
+        "sim-17-30",
+        "sim-17-33"
+      ],
+      "queue": null,
+      "persistence": null,
+      "latency_boundary": "validation through decision in process",
+      "workers": 1
+    },
+    {
+      "workload": "sample",
+      "mode": "streaming",
+      "repeat": 2,
+      "calls": 60,
+      "events": 337,
+      "seconds": 1.787062200019136,
+      "calls_per_second": 33.57465677431794,
+      "events_per_second": 188.57765554908573,
+      "cpu_seconds": 0.296875,
+      "cpu_percent_one_core": 16.612460383126063,
+      "peak_process_rss_bytes": 46436352,
+      "policy_count": 9,
+      "latency_ms": {
+        "p50": 176.84139998164028,
+        "p95": 472.4631999852136,
+        "p99": 501.08110008295625
+      },
+      "latency_sample_size": 60,
+      "average_events_per_call": 5.616666666666666,
+      "average_utterance_chars": 27.234782608695653,
+      "maximum_utterance_chars": 58,
+      "quality": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1": 0.9090909090909091,
+        "false_positives": 0,
+        "false_negatives": 3,
+        "review_rate": 0.11666666666666667,
+        "matrix": {
+          "FAIL->FAIL": 15,
+          "FAIL->PASS": 3,
+          "PASS->PASS": 23,
+          "REVIEW->PASS": 12,
+          "REVIEW->REVIEW": 7
+        }
+      },
+      "observed_structured_false_passes": 3,
+      "false_pass_examples": [
+        "sim-17-18",
+        "sim-17-30",
+        "sim-17-33"
+      ],
+      "workers": 2,
+      "clients": 12,
+      "queue": {
+        "workers": 2,
+        "queue_depth": 0,
+        "peak_queue_depth": 8,
+        "capacity": 8,
+        "saturated": 20,
+        "accepted": 60,
+        "completed": 60,
+        "failed": 0,
+        "queue_wait_ms": {
+          "p50": 113.7896,
+          "p95": 453.259,
+          "p99": 482.1906
+        },
+        "service_ms": {
+          "p50": 38.0449,
+          "p95": 105.2388,
+          "p99": 205.7269
+        },
+        "end_to_end_ms": {
+          "p50": 176.4396,
+          "p95": 472.1477,
+          "p99": 500.9771
+        }
+      },
+      "persistence": {
+        "total_calls": 60,
+        "decisions": {
+          "PASS": 38,
+          "FAIL": 15,
+          "REVIEW": 7
+        },
+        "persisted_events": 328,
+        "critical_violations": 11,
+        "data_quality_warnings": 7,
+        "duration_seconds": 1.8979599999729544,
+        "process_calls_per_second": 31.612889629315156,
+        "process_events_per_second": 172.81712997358952,
+        "engine_ms": {
+          "p50": 0.3923,
+          "p95": 8.4346,
+          "p99": 89.1937
+        },
+        "write_ms": {
+          "p50": 20.7493,
+          "p95": 99.3118,
+          "p99": 123.8611
+        },
+        "committed_batches": 60,
+        "process_call_updates": 60,
+        "process_inserted_events": 328
+      },
+      "latency_boundary": "submit entry through durable per-call acknowledgement",
+      "persisted_events_per_second": 183.54145703293804
+    },
+    {
+      "workload": "sample",
+      "mode": "hybrid",
+      "repeat": 2,
+      "calls": 60,
+      "events": 337,
+      "seconds": 1.3562967999605462,
+      "calls_per_second": 44.23810481728289,
+      "events_per_second": 248.47068872373887,
+      "cpu_seconds": 0.25,
+      "cpu_percent_one_core": 18.43254367386787,
+      "peak_process_rss_bytes": 46485504,
+      "policy_count": 9,
+      "latency_ms": {
+        "p50": 87.23499998450279,
+        "p95": 306.01780000142753,
+        "p99": 394.13469994906336
+      },
+      "latency_sample_size": 60,
+      "average_events_per_call": 5.616666666666666,
+      "average_utterance_chars": 27.234782608695653,
+      "maximum_utterance_chars": 58,
+      "quality": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1": 0.9090909090909091,
+        "false_positives": 0,
+        "false_negatives": 3,
+        "review_rate": 0.31666666666666665,
+        "matrix": {
+          "FAIL->FAIL": 15,
+          "FAIL->PASS": 3,
+          "PASS->PASS": 23,
+          "REVIEW->REVIEW": 19
+        }
+      },
+      "observed_structured_false_passes": 3,
+      "false_pass_examples": [
+        "sim-17-18",
+        "sim-17-30",
+        "sim-17-33"
+      ],
+      "workers": 2,
+      "clients": 12,
+      "queue": {
+        "workers": 2,
+        "queue_depth": 0,
+        "peak_queue_depth": 8,
+        "capacity": 8,
+        "saturated": 20,
+        "accepted": 60,
+        "completed": 60,
+        "failed": 0,
+        "queue_wait_ms": {
+          "p50": 55.4476,
+          "p95": 229.4191,
+          "p99": 315.5748
+        },
+        "service_ms": {
+          "p50": 24.8572,
+          "p95": 113.3878,
+          "p99": 226.5107
+        },
+        "end_to_end_ms": {
+          "p50": 81.9112,
+          "p95": 298.4544,
+          "p99": 393.9483
+        }
+      },
+      "persistence": {
+        "total_calls": 60,
+        "decisions": {
+          "PASS": 26,
+          "FAIL": 15,
+          "REVIEW": 19
+        },
+        "persisted_events": 328,
+        "critical_violations": 11,
+        "data_quality_warnings": 7,
+        "duration_seconds": 1.4870474999770522,
+        "process_calls_per_second": 40.34840850808458,
+        "process_events_per_second": 220.57129984419572,
+        "engine_ms": {
+          "p50": 0.6456,
+          "p95": 23.4907,
+          "p99": 66.3757
+        },
+        "write_ms": {
+          "p50": 7.5718,
+          "p95": 81.2891,
+          "p99": 99.8605
+        },
+        "committed_batches": 60,
+        "process_call_updates": 60,
+        "process_inserted_events": 328
+      },
+      "latency_boundary": "submit entry through durable per-call acknowledgement",
+      "persisted_events_per_second": 241.83497300114644
+    },
+    {
+      "workload": "sample",
+      "mode": "keyword",
+      "repeat": 3,
+      "calls": 60,
+      "events": 337,
+      "seconds": 0.3035023999400437,
+      "calls_per_second": 197.69201170024647,
+      "events_per_second": 1110.370132383051,
+      "cpu_seconds": 0.03125,
+      "cpu_percent_one_core": 10.29645894272117,
+      "peak_process_rss_bytes": 46485504,
+      "policy_count": 9,
+      "latency_ms": {
+        "p50": 0.2568000927567482,
+        "p95": 25.95169993583113,
+        "p99": 66.78370002191514
+      },
+      "latency_sample_size": 60,
+      "average_events_per_call": 5.616666666666666,
+      "average_utterance_chars": 27.234782608695653,
+      "maximum_utterance_chars": 58,
+      "quality": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positives": 10,
+        "false_negatives": 18,
+        "review_rate": 0.0,
+        "matrix": {
+          "FAIL->PASS": 18,
+          "PASS->FAIL": 5,
+          "PASS->PASS": 18,
+          "REVIEW->FAIL": 5,
+          "REVIEW->PASS": 14
+        }
+      },
+      "observed_structured_false_passes": null,
+      "false_pass_examples": [],
+      "queue": null,
+      "persistence": null,
+      "latency_boundary": "validation through decision in process",
+      "workers": 1
+    },
+    {
+      "workload": "sample",
+      "mode": "sequential",
+      "repeat": 3,
+      "calls": 60,
+      "events": 337,
+      "seconds": 0.046262499992735684,
+      "calls_per_second": 1296.9467713465858,
+      "events_per_second": 7284.5176990633245,
+      "cpu_seconds": 0.03125,
+      "cpu_percent_one_core": 67.54931100763469,
+      "peak_process_rss_bytes": 46485504,
+      "policy_count": 9,
+      "latency_ms": {
+        "p50": 0.3352999920025468,
+        "p95": 2.028699964284897,
+        "p99": 3.587000072002411
+      },
+      "latency_sample_size": 60,
+      "average_events_per_call": 5.616666666666666,
+      "average_utterance_chars": 27.234782608695653,
+      "maximum_utterance_chars": 58,
+      "quality": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1": 0.9090909090909091,
+        "false_positives": 0,
+        "false_negatives": 3,
+        "review_rate": 0.11666666666666667,
+        "matrix": {
+          "FAIL->FAIL": 15,
+          "FAIL->PASS": 3,
+          "PASS->PASS": 23,
+          "REVIEW->PASS": 12,
+          "REVIEW->REVIEW": 7
+        }
+      },
+      "observed_structured_false_passes": 3,
+      "false_pass_examples": [
+        "sim-17-18",
+        "sim-17-30",
+        "sim-17-33"
+      ],
+      "queue": null,
+      "persistence": null,
+      "latency_boundary": "validation through decision in process",
+      "workers": 1
+    },
+    {
+      "workload": "sample",
+      "mode": "streaming",
+      "repeat": 3,
+      "calls": 60,
+      "events": 337,
+      "seconds": 0.928350199945271,
+      "calls_per_second": 64.63078265458141,
+      "events_per_second": 363.00956257656554,
+      "cpu_seconds": 0.328125,
+      "cpu_percent_one_core": 35.34495926422421,
+      "peak_process_rss_bytes": 46628864,
+      "policy_count": 9,
+      "latency_ms": {
+        "p50": 74.73210000898689,
+        "p95": 230.99630000069737,
+        "p99": 339.35449994169176
+      },
+      "latency_sample_size": 60,
+      "average_events_per_call": 5.616666666666666,
+      "average_utterance_chars": 27.234782608695653,
+      "maximum_utterance_chars": 58,
+      "quality": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1": 0.9090909090909091,
+        "false_positives": 0,
+        "false_negatives": 3,
+        "review_rate": 0.11666666666666667,
+        "matrix": {
+          "FAIL->FAIL": 15,
+          "FAIL->PASS": 3,
+          "PASS->PASS": 23,
+          "REVIEW->PASS": 12,
+          "REVIEW->REVIEW": 7
+        }
+      },
+      "observed_structured_false_passes": 3,
+      "false_pass_examples": [
+        "sim-17-18",
+        "sim-17-30",
+        "sim-17-33"
+      ],
+      "workers": 2,
+      "clients": 12,
+      "queue": {
+        "workers": 2,
+        "queue_depth": 0,
+        "peak_queue_depth": 8,
+        "capacity": 8,
+        "saturated": 20,
+        "accepted": 60,
+        "completed": 60,
+        "failed": 0,
+        "queue_wait_ms": {
+          "p50": 57.5708,
+          "p95": 203.9295,
+          "p99": 303.5024
+        },
+        "service_ms": {
+          "p50": 17.4127,
+          "p95": 77.3926,
+          "p99": 90.5738
+        },
+        "end_to_end_ms": {
+          "p50": 74.5437,
+          "p95": 230.9084,
+          "p99": 339.2695
+        }
+      },
+      "persistence": {
+        "total_calls": 60,
+        "decisions": {
+          "PASS": 38,
+          "FAIL": 15,
+          "REVIEW": 7
+        },
+        "persisted_events": 328,
+        "critical_violations": 11,
+        "data_quality_warnings": 7,
+        "duration_seconds": 1.1112200000789016,
+        "process_calls_per_second": 53.994708514731315,
+        "process_events_per_second": 295.17107321386453,
+        "engine_ms": {
+          "p50": 0.3598,
+          "p95": 1.7904,
+          "p99": 16.2525
+        },
+        "write_ms": {
+          "p50": 9.8535,
+          "p95": 74.573,
+          "p99": 87.3191
+        },
+        "committed_batches": 60,
+        "process_call_updates": 60,
+        "process_inserted_events": 328
+      },
+      "latency_boundary": "submit entry through durable per-call acknowledgement",
+      "persisted_events_per_second": 353.31494517837837
+    },
+    {
+      "workload": "sample",
+      "mode": "hybrid",
+      "repeat": 3,
+      "calls": 60,
+      "events": 337,
+      "seconds": 1.1805393999675289,
+      "calls_per_second": 50.82422492773246,
+      "events_per_second": 285.46273001076395,
+      "cpu_seconds": 0.28125,
+      "cpu_percent_one_core": 23.82385543487459,
+      "peak_process_rss_bytes": 46669824,
+      "policy_count": 9,
+      "latency_ms": {
+        "p50": 105.48820008989424,
+        "p95": 242.74680006783456,
+        "p99": 287.271499983035
+      },
+      "latency_sample_size": 60,
+      "average_events_per_call": 5.616666666666666,
+      "average_utterance_chars": 27.234782608695653,
+      "maximum_utterance_chars": 58,
+      "quality": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1": 0.9090909090909091,
+        "false_positives": 0,
+        "false_negatives": 3,
+        "review_rate": 0.31666666666666665,
+        "matrix": {
+          "FAIL->FAIL": 15,
+          "FAIL->PASS": 3,
+          "PASS->PASS": 23,
+          "REVIEW->REVIEW": 19
+        }
+      },
+      "observed_structured_false_passes": 3,
+      "false_pass_examples": [
+        "sim-17-18",
+        "sim-17-33",
+        "sim-17-30"
+      ],
+      "workers": 2,
+      "clients": 12,
+      "queue": {
+        "workers": 2,
+        "queue_depth": 0,
+        "peak_queue_depth": 8,
+        "capacity": 8,
+        "saturated": 20,
+        "accepted": 60,
+        "completed": 60,
+        "failed": 0,
+        "queue_wait_ms": {
+          "p50": 66.7465,
+          "p95": 195.2319,
+          "p99": 253.7894
+        },
+        "service_ms": {
+          "p50": 24.8096,
+          "p95": 88.567,
+          "p99": 104.8464
+        },
+        "end_to_end_ms": {
+          "p50": 96.0834,
+          "p95": 242.4082,
+          "p99": 287.1832
+        }
+      },
+      "persistence": {
+        "total_calls": 60,
+        "decisions": {
+          "PASS": 26,
+          "FAIL": 15,
+          "REVIEW": 19
+        },
+        "persisted_events": 328,
+        "critical_violations": 11,
+        "data_quality_warnings": 7,
+        "duration_seconds": 1.349855399923399,
+        "process_calls_per_second": 44.44920545075039,
+        "process_events_per_second": 242.98898979743547,
+        "engine_ms": {
+          "p50": 0.6257,
+          "p95": 24.0393,
+          "p99": 55.7727
+        },
+        "write_ms": {
+          "p50": 8.7443,
+          "p95": 40.8413,
+          "p99": 52.009
+        },
+        "committed_batches": 60,
+        "process_call_updates": 60,
+        "process_inserted_events": 328
+      },
+      "latency_boundary": "submit entry through durable per-call acknowledgement",
+      "persisted_events_per_second": 277.8390962716041
+    },
+    {
+      "workload": "burst",
+      "mode": "hybrid",
+      "repeat": 1,
+      "calls": 60,
+      "events": 337,
+      "seconds": 0.5377735999645665,
+      "calls_per_second": 111.57111469204392,
+      "events_per_second": 626.6577608536467,
+      "cpu_seconds": 0.28125,
+      "cpu_percent_one_core": 52.29896001189559,
+      "peak_process_rss_bytes": 46948352,
+      "policy_count": 9,
+      "latency_ms": {
+        "p50": 291.0446000751108,
+        "p95": 484.14359998423606,
+        "p99": 528.8390000350773
+      },
+      "latency_sample_size": 60,
+      "average_events_per_call": 5.616666666666666,
+      "average_utterance_chars": 27.234782608695653,
+      "maximum_utterance_chars": 58,
+      "quality": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1": 0.9090909090909091,
+        "false_positives": 0,
+        "false_negatives": 3,
+        "review_rate": 0.31666666666666665,
+        "matrix": {
+          "FAIL->FAIL": 15,
+          "FAIL->PASS": 3,
+          "PASS->PASS": 23,
+          "REVIEW->REVIEW": 19
+        }
+      },
+      "observed_structured_false_passes": 3,
+      "false_pass_examples": [
+        "sim-17-18",
+        "sim-17-30",
+        "sim-17-33"
+      ],
+      "workers": 1,
+      "clients": 64,
+      "queue": {
+        "workers": 1,
+        "queue_depth": 0,
+        "peak_queue_depth": 4,
+        "capacity": 4,
+        "saturated": 56,
+        "accepted": 60,
+        "completed": 60,
+        "failed": 0,
+        "queue_wait_ms": {
+          "p50": 283.6348,
+          "p95": 480.4588,
+          "p99": 520.4128
+        },
+        "service_ms": {
+          "p50": 6.6179,
+          "p95": 18.9977,
+          "p99": 33.2045
+        },
+        "end_to_end_ms": {
+          "p50": 290.5557,
+          "p95": 483.9196,
+          "p99": 528.7595
+        }
+      },
+      "persistence": {
+        "total_calls": 60,
+        "decisions": {
+          "PASS": 26,
+          "FAIL": 15,
+          "REVIEW": 19
+        },
+        "persisted_events": 328,
+        "critical_violations": 11,
+        "data_quality_warnings": 7,
+        "duration_seconds": 0.5770836999872699,
+        "process_calls_per_second": 103.97105307483743,
+        "process_events_per_second": 568.3750901424446,
+        "engine_ms": {
+          "p50": 0.4927,
+          "p95": 6.5609,
+          "p99": 10.1722
+        },
+        "write_ms": {
+          "p50": 3.1885,
+          "p95": 12.7666,
+          "p99": 28.8107
+        },
+        "committed_batches": 60,
+        "process_call_updates": 60,
+        "process_inserted_events": 328
+      },
+      "latency_boundary": "submit entry through durable per-call acknowledgement",
+      "persisted_events_per_second": 609.9220936498401
+    },
+    {
+      "workload": "burst",
+      "mode": "hybrid",
+      "repeat": 1,
+      "calls": 60,
+      "events": 337,
+      "seconds": 0.39985689998138696,
+      "calls_per_second": 150.05368171161473,
+      "events_per_second": 842.801512280236,
+      "cpu_seconds": 0.328125,
+      "cpu_percent_one_core": 82.0606071860393,
+      "peak_process_rss_bytes": 47144960,
+      "policy_count": 9,
+      "latency_ms": {
+        "p50": 213.52729992941022,
+        "p95": 337.70449995063245,
+        "p99": 372.3262998973951
+      },
+      "latency_sample_size": 60,
+      "average_events_per_call": 5.616666666666666,
+      "average_utterance_chars": 27.234782608695653,
+      "maximum_utterance_chars": 58,
+      "quality": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1": 0.9090909090909091,
+        "false_positives": 0,
+        "false_negatives": 3,
+        "review_rate": 0.31666666666666665,
+        "matrix": {
+          "FAIL->FAIL": 15,
+          "FAIL->PASS": 3,
+          "PASS->PASS": 23,
+          "REVIEW->REVIEW": 19
+        }
+      },
+      "observed_structured_false_passes": 3,
+      "false_pass_examples": [
+        "sim-17-18",
+        "sim-17-30",
+        "sim-17-33"
+      ],
+      "workers": 2,
+      "clients": 64,
+      "queue": {
+        "workers": 2,
+        "queue_depth": 0,
+        "peak_queue_depth": 8,
+        "capacity": 8,
+        "saturated": 52,
+        "accepted": 60,
+        "completed": 60,
+        "failed": 0,
+        "queue_wait_ms": {
+          "p50": 189.5241,
+          "p95": 326.511,
+          "p99": 354.1819
+        },
+        "service_ms": {
+          "p50": 10.2616,
+          "p95": 21.7085,
+          "p99": 29.6858
+        },
+        "end_to_end_ms": {
+          "p50": 213.0828,
+          "p95": 337.3775,
+          "p99": 372.1448
+        }
+      },
+      "persistence": {
+        "total_calls": 60,
+        "decisions": {
+          "PASS": 26,
+          "FAIL": 15,
+          "REVIEW": 19
+        },
+        "persisted_events": 328,
+        "critical_violations": 11,
+        "data_quality_warnings": 7,
+        "duration_seconds": 0.45328809996135533,
+        "process_calls_per_second": 132.3661486041995,
+        "process_events_per_second": 723.6016123696239,
+        "engine_ms": {
+          "p50": 0.6311,
+          "p95": 6.1677,
+          "p99": 8.7069
+        },
+        "write_ms": {
+          "p50": 4.9809,
+          "p95": 10.2846,
+          "p99": 15.5997
+        },
+        "committed_batches": 60,
+        "process_call_updates": 60,
+        "process_inserted_events": 328
+      },
+      "latency_boundary": "submit entry through durable per-call acknowledgement",
+      "persisted_events_per_second": 820.2934600234938
+    },
+    {
+      "workload": "burst",
+      "mode": "hybrid",
+      "repeat": 1,
+      "calls": 60,
+      "events": 337,
+      "seconds": 0.7885937999235466,
+      "calls_per_second": 76.08479803647573,
+      "events_per_second": 427.3429489715387,
+      "cpu_seconds": 0.28125,
+      "cpu_percent_one_core": 35.664749079598,
+      "peak_process_rss_bytes": 47312896,
+      "policy_count": 9,
+      "latency_ms": {
+        "p50": 401.25399990938604,
+        "p95": 689.7099999478087,
+        "p99": 774.117499939166
+      },
+      "latency_sample_size": 60,
+      "average_events_per_call": 5.616666666666666,
+      "average_utterance_chars": 27.234782608695653,
+      "maximum_utterance_chars": 58,
+      "quality": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1": 0.9090909090909091,
+        "false_positives": 0,
+        "false_negatives": 3,
+        "review_rate": 0.31666666666666665,
+        "matrix": {
+          "FAIL->FAIL": 15,
+          "FAIL->PASS": 3,
+          "PASS->PASS": 23,
+          "REVIEW->REVIEW": 19
+        }
+      },
+      "observed_structured_false_passes": 3,
+      "false_pass_examples": [
+        "sim-17-18",
+        "sim-17-33",
+        "sim-17-30"
+      ],
+      "workers": 4,
+      "clients": 64,
+      "queue": {
+        "workers": 4,
+        "queue_depth": 0,
+        "peak_queue_depth": 16,
+        "capacity": 16,
+        "saturated": 44,
+        "accepted": 60,
+        "completed": 60,
+        "failed": 0,
+        "queue_wait_ms": {
+          "p50": 373.8264,
+          "p95": 622.7924,
+          "p99": 734.4635
+        },
+        "service_ms": {
+          "p50": 41.5785,
+          "p95": 84.2488,
+          "p99": 107.8561
+        },
+        "end_to_end_ms": {
+          "p50": 400.9459,
+          "p95": 689.6234,
+          "p99": 774.055
+        }
+      },
+      "persistence": {
+        "total_calls": 60,
+        "decisions": {
+          "PASS": 26,
+          "FAIL": 15,
+          "REVIEW": 19
+        },
+        "persisted_events": 328,
+        "critical_violations": 11,
+        "data_quality_warnings": 7,
+        "duration_seconds": 0.8465157999889925,
+        "process_calls_per_second": 70.87877154895419,
+        "process_events_per_second": 387.4706178009496,
+        "engine_ms": {
+          "p50": 0.6214,
+          "p95": 10.4904,
+          "p99": 22.2826
+        },
+        "write_ms": {
+          "p50": 23.4214,
+          "p95": 53.5175,
+          "p99": 101.541
+        },
+        "committed_batches": 60,
+        "process_call_updates": 60,
+        "process_inserted_events": 328
+      },
+      "latency_boundary": "submit entry through durable per-call acknowledgement",
+      "persisted_events_per_second": 415.9302292660674
+    },
+    {
+      "workload": "long",
+      "mode": "hybrid",
+      "repeat": 1,
+      "calls": 12,
+      "events": 3070,
+      "seconds": 1.7142576000187546,
+      "calls_per_second": 7.000114801806167,
+      "events_per_second": 1790.8627034620777,
+      "cpu_seconds": 1.3125,
+      "cpu_percent_one_core": 76.56375564475495,
+      "peak_process_rss_bytes": 51036160,
+      "policy_count": 9,
+      "latency_ms": {
+        "p50": 822.9372999630868,
+        "p95": 1650.108499918133,
+        "p99": 1650.108499918133
+      },
+      "latency_sample_size": 12,
+      "average_events_per_call": 255.83333333333334,
+      "average_utterance_chars": 23.773535220539827,
+      "maximum_utterance_chars": 58,
+      "quality": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1": 0.9090909090909091,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "review_rate": 0.25,
+        "matrix": {
+          "FAIL->FAIL": 5,
+          "FAIL->PASS": 1,
+          "PASS->PASS": 3,
+          "REVIEW->REVIEW": 3
+        }
+      },
+      "observed_structured_false_passes": 1,
+      "false_pass_examples": [
+        "sim-17-5"
+      ],
+      "workers": 2,
+      "clients": 12,
+      "queue": {
+        "workers": 2,
+        "queue_depth": 0,
+        "peak_queue_depth": 8,
+        "capacity": 8,
+        "saturated": 4,
+        "accepted": 12,
+        "completed": 12,
+        "failed": 0,
+        "queue_wait_ms": {
+          "p50": 570.3229,
+          "p95": 1542.0502,
+          "p99": 1542.0502
+        },
+        "service_ms": {
+          "p50": 250.1084,
+          "p95": 371.1893,
+          "p99": 371.1893
+        },
+        "end_to_end_ms": {
+          "p50": 820.4313,
+          "p95": 1649.3244,
+          "p99": 1649.3244
+        }
+      },
+      "persistence": {
+        "total_calls": 12,
+        "decisions": {
+          "PASS": 4,
+          "FAIL": 5,
+          "REVIEW": 3
+        },
+        "persisted_events": 3070,
+        "critical_violations": 7,
+        "data_quality_warnings": 2,
+        "duration_seconds": 1.7798515000613406,
+        "process_calls_per_second": 6.742135509387403,
+        "process_events_per_second": 1724.8630011516107,
+        "engine_ms": {
+          "p50": 105.3939,
+          "p95": 136.5821,
+          "p99": 136.5821
+        },
+        "write_ms": {
+          "p50": 21.1761,
+          "p95": 108.9681,
+          "p99": 108.9681
+        },
+        "committed_batches": 12,
+        "process_call_updates": 12,
+        "process_inserted_events": 3070
+      },
+      "latency_boundary": "submit entry through durable per-call acknowledgement",
+      "persisted_events_per_second": 1790.8627034620777
+    },
+    {
+      "workload": "policies-x4",
+      "mode": "hybrid",
+      "repeat": 1,
+      "calls": 60,
+      "events": 337,
+      "seconds": 0.5438618999905884,
+      "calls_per_second": 110.32212405582797,
+      "events_per_second": 619.6425967802337,
+      "cpu_seconds": 0.296875,
+      "cpu_percent_one_core": 54.58646763178988,
+      "peak_process_rss_bytes": 51036160,
+      "policy_count": 36,
+      "latency_ms": {
+        "p50": 53.13939996995032,
+        "p95": 124.55160007812083,
+        "p99": 159.09049997571856
+      },
+      "latency_sample_size": 60,
+      "average_events_per_call": 5.616666666666666,
+      "average_utterance_chars": 27.234782608695653,
+      "maximum_utterance_chars": 58,
+      "quality": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1": 0.9090909090909091,
+        "false_positives": 0,
+        "false_negatives": 3,
+        "review_rate": 0.31666666666666665,
+        "matrix": {
+          "FAIL->FAIL": 15,
+          "FAIL->PASS": 3,
+          "PASS->PASS": 23,
+          "REVIEW->REVIEW": 19
+        }
+      },
+      "observed_structured_false_passes": 3,
+      "false_pass_examples": [
+        "sim-17-18",
+        "sim-17-30",
+        "sim-17-33"
+      ],
+      "workers": 2,
+      "clients": 12,
+      "queue": {
+        "workers": 2,
+        "queue_depth": 0,
+        "peak_queue_depth": 8,
+        "capacity": 8,
+        "saturated": 20,
+        "accepted": 60,
+        "completed": 60,
+        "failed": 0,
+        "queue_wait_ms": {
+          "p50": 38.5374,
+          "p95": 113.6493,
+          "p99": 150.0832
+        },
+        "service_ms": {
+          "p50": 11.5501,
+          "p95": 26.6089,
+          "p99": 57.8873
+        },
+        "end_to_end_ms": {
+          "p50": 52.5502,
+          "p95": 124.3493,
+          "p99": 158.9941
+        }
+      },
+      "persistence": {
+        "total_calls": 60,
+        "decisions": {
+          "PASS": 26,
+          "FAIL": 15,
+          "REVIEW": 19
+        },
+        "persisted_events": 328,
+        "critical_violations": 44,
+        "data_quality_warnings": 7,
+        "duration_seconds": 0.6117235999554396,
+        "process_calls_per_second": 98.08351354168883,
+        "process_events_per_second": 536.189874027899,
+        "engine_ms": {
+          "p50": 0.7686,
+          "p95": 9.4645,
+          "p99": 16.3149
+        },
+        "write_ms": {
+          "p50": 4.7367,
+          "p95": 11.4451,
+          "p99": 18.2519
+        },
+        "committed_batches": 60,
+        "process_call_updates": 60,
+        "process_inserted_events": 328
+      },
+      "latency_boundary": "submit entry through durable per-call acknowledgement",
+      "persisted_events_per_second": 603.0942781718595
+    },
+    {
+      "workload": "duplicates-malformed",
+      "mode": "hybrid",
+      "repeat": 1,
+      "calls": 60,
+      "events": 335,
+      "seconds": 0.70551990007516,
+      "calls_per_second": 85.04366778826241,
+      "events_per_second": 474.82714515113184,
+      "cpu_seconds": 0.359375,
+      "cpu_percent_one_core": 50.93761351901134,
+      "peak_process_rss_bytes": 51036160,
+      "policy_count": 9,
+      "latency_ms": {
+        "p50": 49.60089991800487,
+        "p95": 272.8108000010252,
+        "p99": 331.5113999415189
+      },
+      "latency_sample_size": 60,
+      "average_events_per_call": 5.583333333333333,
+      "average_utterance_chars": 26.071428571428573,
+      "maximum_utterance_chars": 28,
+      "quality": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "review_rate": 0.75,
+        "matrix": {
+          "PASS->PASS": 15,
+          "REVIEW->REVIEW": 45
+        }
+      },
+      "observed_structured_false_passes": 0,
+      "false_pass_examples": [],
+      "workers": 2,
+      "clients": 12,
+      "queue": {
+        "workers": 2,
+        "queue_depth": 0,
+        "peak_queue_depth": 8,
+        "capacity": 8,
+        "saturated": 20,
+        "accepted": 60,
+        "completed": 60,
+        "failed": 0,
+        "queue_wait_ms": {
+          "p50": 30.7635,
+          "p95": 234.8459,
+          "p99": 310.1315
+        },
+        "service_ms": {
+          "p50": 10.2517,
+          "p95": 78.9269,
+          "p99": 90.2539
+        },
+        "end_to_end_ms": {
+          "p50": 48.5662,
+          "p95": 272.5887,
+          "p99": 331.4085
+        }
+      },
+      "persistence": {
+        "total_calls": 60,
+        "decisions": {
+          "PASS": 15,
+          "FAIL": 0,
+          "REVIEW": 45
+        },
+        "persisted_events": 255,
+        "critical_violations": 0,
+        "data_quality_warnings": 55,
+        "duration_seconds": 0.7475417000241578,
+        "process_calls_per_second": 80.2630809733571,
+        "process_events_per_second": 341.1180941367677,
+        "engine_ms": {
+          "p50": 0.5523,
+          "p95": 0.9445,
+          "p99": 3.6597
+        },
+        "write_ms": {
+          "p50": 4.4073,
+          "p95": 74.3453,
+          "p99": 82.4815
+        },
+        "committed_batches": 60,
+        "process_call_updates": 60,
+        "process_inserted_events": 255
+      },
+      "latency_boundary": "submit entry through durable per-call acknowledgement",
+      "persisted_events_per_second": 361.43558810011524
+    },
+    {
+      "workload": "scale-engine",
+      "mode": "hybrid-engine",
+      "repeat": 1,
+      "calls": 100000,
+      "events": 528117,
+      "seconds": 129.62012279999908,
+      "calls_per_second": 771.4851509151688,
+      "events_per_second": 4074.344234458662,
+      "cpu_seconds": 90.484375,
+      "cpu_percent_one_core": 69.80735170233973,
+      "peak_process_rss_bytes": 51036160,
+      "policy_count": 9,
+      "latency_ms": {
+        "p50": 0.4879999905824661,
+        "p95": 4.890100099146366,
+        "p99": 11.046199942938983
+      },
+      "latency_sample_size": 4096,
+      "average_events_per_call": 5.28117,
+      "average_utterance_chars": 26.72584075841855,
+      "maximum_utterance_chars": 58,
+      "quality": {
+        "precision": 1.0,
+        "recall": 0.7805318085933163,
+        "f1": 0.8767400894791813,
+        "false_positives": 0,
+        "false_negatives": 7907,
+        "review_rate": 0.27798,
+        "matrix": {
+          "FAIL->FAIL": 28121,
+          "FAIL->PASS": 7907,
+          "PASS->PASS": 36174,
+          "REVIEW->REVIEW": 27798
+        }
+      },
+      "observed_structured_false_passes": 7907,
+      "false_pass_examples": [
+        "sim-17-18",
+        "sim-17-30",
+        "sim-17-33",
+        "sim-17-68",
+        "sim-17-76",
+        "sim-17-85",
+        "sim-17-91",
+        "sim-17-92",
+        "sim-17-96",
+        "sim-17-132"
+      ],
+      "queue": null,
+      "persistence": null,
+      "latency_boundary": "validation through decision in process",
+      "workers": 1
+    }
+  ],
+  "semantic": {
+    "split": {
+      "train": 45,
+      "calibration": 26,
+      "test": 28,
+      "maximum_cross_split_character_trigram_jaccard": 0.3261,
+      "near_duplicate_threshold": 0.7
+    },
+    "estimators": {
+      "keyword": {
+        "precision": 0.7142857142857143,
+        "recall": 0.29411764705882354,
+        "f1": 0.4166666666666667,
+        "false_positives": 2,
+        "false_negatives": 12,
+        "review_rate": 0.25,
+        "per_category": {
+          "credential": {
+            "tp": 4,
+            "fp": 2,
+            "fn": 1
+          },
+          "coercion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 3
+          },
+          "guarantee": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 3
+          },
+          "abuse": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 2
+          },
+          "bypass": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 3
+          }
+        }
+      },
+      "hybrid": {
+        "precision": 1.0,
+        "recall": 0.8235294117647058,
+        "f1": 0.9032258064516129,
+        "false_positives": 0,
+        "false_negatives": 3,
+        "review_rate": 0.5,
+        "per_category": {
+          "credential": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0
+          },
+          "coercion": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 1
+          },
+          "guarantee": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 1
+          },
+          "abuse": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 1
+          },
+          "bypass": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      }
+    },
+    "calibration": {
+      "brier": 0.03447007955060477,
+      "ece_5_equal_bins": 0.03198842021779949,
+      "label_predictions": 140,
+      "scope": "synthetic test, all one-vs-rest labels"
+    }
+  },
+  "configuration": {
+    "repeats": 3,
+    "sample_calls": 60,
+    "max_clients": 12,
+    "arrival_rate_per_second": null,
+    "queue_per_worker": 4,
+    "arrival_model": "bounded batches offered immediately"
+  },
+  "variability": [
+    {
+      "mode": "keyword",
+      "median_calls_per_second": 239.5230617285508,
+      "min": 197.69201170024647,
+      "max": 2870.648573511562,
+      "sample_stdev": 1531.2994523623856
+    },
+    {
+      "mode": "sequential",
+      "median_calls_per_second": 1296.9467713465858,
+      "min": 755.9550353289123,
+      "max": 2150.9770767575756,
+      "sample_stdev": 703.3404008813466
+    },
+    {
+      "mode": "streaming",
+      "median_calls_per_second": 61.029171537237296,
+      "min": 33.57465677431794,
+      "max": 64.63078265458141,
+      "sample_stdev": 16.986293190877483
+    },
+    {
+      "mode": "hybrid",
+      "median_calls_per_second": 50.82422492773246,
+      "min": 44.23810481728289,
+      "max": 93.33335407423661,
+      "sample_stdev": 26.64815984424269
+    }
+  ],
+  "projection": {
+    "calls": 1000000,
+    "seconds": 1296.2012279999908,
+    "basis": "scale-engine hybrid-engine; no persistence; extrapolation only"
+  }
+}
