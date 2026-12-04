@@ -5,17 +5,47 @@ import argparse
 import json
 import os
 import sys
-from contextlib import closing, nullcontext
+import tempfile
+from contextlib import closing, contextmanager
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from voxguard.policies.rules import load_policy
+from voxguard.ingestion.files import InputError
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
 def serialize(row):
     return json.dumps(row, ensure_ascii=True, separators=(",", ":"), allow_nan=False)
+
+
+def protect_output(output, inputs):
+    if output == "-":
+        return
+    target = Path(output).resolve()
+    for name in inputs:
+        if name is None:
+            continue
+        source = Path(name).resolve()
+        if target == source or (target.exists() and source.exists() and target.samefile(source)):
+            raise InputError("output overlaps an input file or database; choose another path")
+
+
+@contextmanager
+def output_stream(output):
+    if output == "-":
+        yield sys.stdout
+        return
+    target = Path(output)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    handle = tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=target.parent, delete=False)
+    try:
+        with handle:
+            yield handle
+        os.replace(handle.name, target)
+    finally:
+        Path(handle.name).unlink(missing_ok=True)
 
 
 def audit_file(store, path, output, trusted=False):
@@ -36,10 +66,7 @@ def audit_file(store, path, output, trusted=False):
 
 
 def export(store, output, tenant=None):
-    target = Path(output) if output != "-" else None
-    if target:
-        target.parent.mkdir(parents=True, exist_ok=True)
-    with (target.open("w", encoding="utf-8") if target else nullcontext(sys.stdout)) as stream:
+    with output_stream(output) as stream:
         offset = 0
         while True:
             rows = store.calls(tenant_id=tenant, limit=100, offset=offset)
@@ -64,12 +91,19 @@ def build_parser():
     gen.add_argument("--seed", type=int, default=17)
     gen.add_argument("--category", action="append", dest="categories")
     gen.add_argument("--output", type=Path, required=True)
+    gen.add_argument("--unsafe-rate", type=float)
+    gen.add_argument("--events-per-call", type=int, default=0)
+    gen.add_argument("--duplicate-rate", type=float, default=0)
+    gen.add_argument("--reorder-rate", type=float, default=0)
+    gen.add_argument("--max-text", type=int, default=256)
     bench = cmds.add_parser("benchmark", help="Measure the evaluation baselines")
     bench.add_argument("--calls", type=int, default=60)
     bench.add_argument("--seed", type=int, default=17)
     bench.add_argument("--repeats", type=int, default=3)
     bench.add_argument("--workers", type=int, default=2)
     bench.add_argument("--suite", action="store_true")
+    bench.add_argument("--clients", type=int, default=12)
+    bench.add_argument("--arrival-rate", type=float)
     bench.add_argument("--output", type=Path, default=ROOT / "benchmarks/results")
     cmds.add_parser("validate-policy", help="Validate a declarative policy profile")
     replay = cmds.add_parser("replay", help="Replay durable evidence for one call")
@@ -84,7 +118,7 @@ def build_parser():
     serve.add_argument("--port", type=int, default=8765)
     serve.add_argument("--host", default="127.0.0.1")
     for command in (audit, replay, report, purge, serve):
-        command.add_argument("--db", type=Path, default=Path(os.getenv("VOXGUARD_DB", ROOT / "artifacts/console.sqlite")))
+        command.add_argument("--db", type=Path, default=os.getenv("VOXGUARD_DB"))
     for name in ("audit", "replay", "export", "purge", "serve", "validate-policy"):
         cmds.choices[name].add_argument("--policy", type=Path)
     return parser
@@ -99,8 +133,11 @@ def main(argv=None):
             if args.count < 1 or (args.categories and set(args.categories) - set(FAMILIES)):
                 parser.error("Provide a positive count and known categories: " + ", ".join(FAMILIES))
             args.output.parent.mkdir(parents=True, exist_ok=True)
-            with args.output.open("w", encoding="utf-8") as stream:
-                for case in generate_calls(args.count, seed=args.seed, categories=args.categories):
+            with output_stream(args.output) as stream:
+                for case in generate_calls(args.count, seed=args.seed, categories=args.categories,
+                                           unsafe_rate=args.unsafe_rate, events_per_call=args.events_per_call,
+                                           duplicate_rate=args.duplicate_rate, reorder_rate=args.reorder_rate,
+                                           max_text=args.max_text):
                     for event in case.events:
                         print(serialize(event), file=stream)
         elif args.command == "benchmark":
@@ -108,7 +145,7 @@ def main(argv=None):
             if min(args.calls, args.repeats, args.workers) < 1:
                 parser.error("calls, repeats and workers must be positive")
             run_benchmarks(args.output, calls=args.calls, seed=args.seed, repeats=args.repeats,
-                           workers=args.workers, suite=args.suite)
+                           workers=args.workers, suite=args.suite, clients=args.clients, arrival_rate=args.arrival_rate)
             print(args.output.resolve())
         elif args.command == "serve":
             import uvicorn
@@ -120,8 +157,14 @@ def main(argv=None):
             if args.command == "validate-policy":
                 print(serialize({"version": policy.version, "rules": len(policy.rules)}))
                 return 0
-            from voxguard.persistence.store import Store
+            from voxguard.persistence.store import Store, demo_database
             from voxguard.semantic.model import detect
+            args.db = args.db or demo_database(ROOT / "artifacts", policy)
+            if args.command in {"audit", "export"}:
+                protect_output(args.output, [getattr(args,"input",None),args.policy,args.db,
+                                             *(str(args.db)+s for s in (".key","-wal","-shm","-journal"))])
+            if args.command == "audit":
+                protect_output(args.db, [args.input, args.policy])
             args.db.parent.mkdir(parents=True, exist_ok=True)
             with closing(Store(args.db, policy, detect)) as store:
                 if args.command == "audit":
@@ -138,6 +181,9 @@ def main(argv=None):
                         parser.error("Retention must be at least one day.")
                     print(serialize({"removed_calls": store.purge(datetime.now(UTC) - timedelta(days=args.older_than_days))}))
         return 0
+    except InputError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
     except (OSError, ValueError) as exc:
         # Validation details may include raw transcript inputs.
         print(f"Could not complete {args.command} ({type(exc).__name__}). Check input format, policy and file access.",

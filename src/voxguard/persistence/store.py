@@ -74,6 +74,13 @@ def record_key(record):
     raise InputError("record requires valid tenant_id and call_id; batch was not committed")
 
 
+def demo_database(directory, policy):
+    """Give each demo build an isolated projection without replacing earlier evidence."""
+    profile = compact(policy.model_dump(mode="json"))
+    identity = hashlib.sha256((_bundle_version(True) + profile).encode()).hexdigest()[:16]
+    return Path(directory) / f"console-{identity}.sqlite"
+
+
 def bounded(records):
     items = list(islice(iter(records), MAX_BATCH + 1))
     if not 1 <= len(items) <= MAX_BATCH:

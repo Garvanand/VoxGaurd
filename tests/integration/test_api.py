@@ -8,7 +8,7 @@ from voxguard.api.app import create_app
 @pytest.fixture
 def client(tmp_path):
     app = create_app(tmp_path/"test.sqlite", benchmark_dir=tmp_path, runtime_token="fixture-runtime")
-    with TestClient(app) as api:
+    with TestClient(app, base_url="http://127.0.0.1") as api:
         yield api
 
 
@@ -52,6 +52,9 @@ def test_dashboard_uses_backend(client):
 
 
 def test_limits_and_sanitized_errors(client):
+    assert client.get("/health",headers={"host":"other.invalid"}).status_code==400
+    ambiguous=client.post("/api/v1/events",content='{"seq":1,"seq":2}',headers={"Content-Type":"application/json"})
+    assert ambiguous.status_code==422
     assert client.post("/api/v1/events",json=trace()[0],headers={"Authorization":"Bearer wrong"}).status_code==401
     assert client.post("/api/v1/events",json=trace()[0],headers={"Origin":"http://elsewhere.invalid"}).status_code==403
     assert client.post("/api/v1/audit",json={"events":trace()*129}).status_code==422
@@ -74,3 +77,14 @@ def test_cli_arbitrary_file_and_replay(tmp_path,capsys):
     assert main(["replay","sandbox","arbitrary-test","--db",database])==0
     assert json.loads(capsys.readouterr().out)["decision"]=="PASS"
     assert Path(database).is_file()
+
+
+def test_cli_preserves_inputs_on_output_collision(tmp_path):
+    from voxguard.cli import main
+    records = tmp_path/"existing.json"
+    original = json.dumps(trace("preserved"))
+    records.write_text(original)
+    db = str(tmp_path/"safe.sqlite")
+    assert main(["audit",str(records),"--db",db,"--output",str(records)]) == 2
+    assert records.read_text() == original
+    assert main(["audit",str(records),"--db",db,"--output",db]) == 2

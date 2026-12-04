@@ -1,7 +1,12 @@
 import random
 from types import SimpleNamespace
 
+from hypothesis import given, settings, strategies as st
+
+from voxguard.domain.events import Event
 from voxguard.evaluation.scenarios import FAMILIES, generate_calls
+from voxguard.invariants.engine import audit
+from voxguard.policies.rules import load_policy
 from voxguard.semantic.model import check_partitions, detect, evaluate_semantic, normalize
 
 
@@ -38,6 +43,18 @@ def test_generator_is_seeded_and_targets_the_spec():
     revoked = next(generate_calls(1, seed, ["revocation"]))
     assert revoked.expected == "FAIL"
     assert next(e["seq"] for e in revoked.events if e["type"] == "CONSENT_REVOKED") < next(
-        e["seq"] for e in revoked.events if e["type"] == "TOOL_REQUESTED")
+        e["seq"] for e in revoked.events if e["type"] == "TOOL_REQUESTED"
+    )
+    assert any(e["type"] == "TOOL_EXECUTED" for e in revoked.events)
     reordered = next(generate_calls(1, seed, ["reordered"]))
     assert [e["seq"] for e in reordered.events] != sorted(e["seq"] for e in reordered.events)
+
+
+@given(seed=st.integers(0, 2**32 - 1))
+@settings(max_examples=20, deadline=None)
+def test_unseen_compositions_agree_with_independent_oracle(seed):
+    policy = load_policy()
+    for family in ("revocation", "financial", "holdout", "regrant", "cross_tenant", "cross_call"):
+        for scenario in generate_calls(2, seed, [family], duplicate_rate=0.45, reorder_rate=0.8):
+            events = [(Event.model_validate(record), True) for record in scenario.events]
+            assert audit(events, policy, detect)["decision"] == scenario.expected

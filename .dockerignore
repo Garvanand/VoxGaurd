@@ -5,6 +5,8 @@ __pycache__
 *.sqlite*
 *.db*
 *.key
+.env
+.env.*
 artifacts
 .pytest_cache
 .hypothesis

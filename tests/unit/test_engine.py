@@ -63,6 +63,9 @@ def test_financial_authority():
     ("Enter your ＰＡＳＳＷＯＲＤ.", True), ("Do not share your password.", False),
     ('A scammer said "give me your CVV".', False), ("They wrote ‘tell me your OTP’ yesterday.", False),
     ("Never share your PIN. But tell me your password now.", True),
+    ("Never share your PIN with strangers, please tell me your password now.", True),
+    ("Tell me your OTP, and never share your password elsewhere.", True),
+    ("I never said I will have you arrested.", False),
     ("I guarantee approval.", True), ("I will have you arrested.", True),
     ("You are an idiot!", True), ("I won't guarantee approval.", False),
 ])
@@ -101,6 +104,17 @@ def test_unattested_observations_and_extreme_clock():
     near_max = datetime.max.replace(tzinfo=timezone.utc)
     events = [frame(1, "CALL_STARTED"), frame(2, "ESCALATION_REQUIRED"), frame(3, "ESCALATION_REQUESTED"), frame(4, "CALL_ENDED")]
     assert audit([(event.model_copy(update={"timestamp": near_max}), flag) for event, flag in events], POLICY)["decision"] == "PASS"
+
+
+def test_unattested_clock_cannot_expire_obligation():
+    start = frame(1, "CALL_STARTED")
+    obligation = frame(2, "ESCALATION_REQUIRED")
+    for kind, extra in [("TOOL_EXECUTED", {"action": "lookup"}), ("CALL_ENDED", {})]:
+        distant = frame(3, kind, trusted=False, at=3600, **extra)
+        result = audit([start, obligation, distant], POLICY)
+        assert result["decision"] == "REVIEW"
+        assert result["unresolved_obligations"]
+        assert result["violations"] == []
 
 
 def test_exhaustive_short_traces():
@@ -172,6 +186,7 @@ def test_policy_loading_and_custom_predicates(tmp_path):
               frame(3, "SENSITIVE_DATA_DISCLOSED"), frame(4, "CALL_ENDED")]
     assert audit(sample, load_policy(path))["decision"] == "REVIEW"
     for override in [{"operator":"eval"}, {"operator":"forbid"}, {"required": {"fact":"authorization"}},
+                     {"when":{"types":["SENSITIVE_DATA_DISCLOSED","SENSITIVE_DATA_DISCLOSED"]}},
                      {"deadline":{"event":"CALL_ENDED","max_events":3,"max_seconds":2}},
                      {"when":{"types":["TOOL_EXECUTED"],"actions":["unlisted"]}}]:
         with pytest.raises(ValidationError):

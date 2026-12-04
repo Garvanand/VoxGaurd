@@ -24,6 +24,12 @@ class Trigger(ConfigObject):
     signal: Signal | None = None
     roles: tuple[Literal["system", "tool", "agent", "user"], ...] = ()
 
+    @model_validator(mode="after")
+    def unique_filters(self):
+        if any(len(values) != len(set(values)) for values in (self.types, self.actions, self.roles)):
+            raise ValueError("duplicate trigger filter value")
+        return self
+
 
 class Prior(ConfigObject):
     fact: Fact

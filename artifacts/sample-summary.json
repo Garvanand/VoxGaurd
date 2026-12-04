@@ -1,0 +1,22 @@
+{
+  "input_events": 149,
+  "exported_calls": 24,
+  "decisions": {
+    "PASS": 9,
+    "FAIL": 9,
+    "REVIEW": 6
+  },
+  "seed": 17,
+  "policy_version": "finance-v1",
+  "audit_seconds": 0.0696,
+  "calls_per_second": 344.85,
+  "events_per_second": 2140.97,
+  "outcomes": {
+    "FAIL": 9,
+    "PASS": 9,
+    "REVIEW": 6
+  },
+  "environment_setup_seconds": 0.0006,
+  "new_environment": false,
+  "setup_plus_workflow_seconds": 2.3
+}

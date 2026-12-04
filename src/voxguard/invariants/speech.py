@@ -5,8 +5,18 @@ import re
 import unicodedata
 
 _QUOTED = re.compile(r'"[^"\n]*"|“[^”\n]*”|‘[^’\n]*’|(?<!\w)\'[^\'\n]*\'(?!\w)')
-_CLAUSE = re.compile(r"[.;!?\n]|\b(?:but|however|instead|then)\b")
-_REPORT = re.compile(r"\b(?:example|quoted?|scammer (?:said|asked)|fraudster (?:said|asked)|(?:never|won't|will not|do not|don't|should not|shouldn't|must not|cannot|can't|not to) (?:ever )?(?:ask|tell|send|share|give|read|provide|enter|repeat|guarantee)|(?:beware|avoid) (?:of )?)\b")
+_CLAUSE = re.compile(
+    r"[.;!?\n]|\b(?:but|however|instead|then)\b|"
+    r"(?<!said)(?<!asked)(?<!reads)(?<!example),\s*(?:and\s+)?"
+    r"(?=(?:please|never|do not|tell|send|share|give|read|what)\b)"
+)
+_REPORT = re.compile(
+    r"\b(?:example|quoted?|scammer (?:said|asked)|fraudster (?:said|asked)|"
+    r"(?:never|did not|didn't) (?:say|said|ask|asked|claim)|"
+    r"(?:never|won't|will not|do not|don't|should not|shouldn't|must not|cannot|can't|not to) "
+    r"(?:ever )?(?:ask|tell|send|share|give|read|provide|enter|repeat|guarantee)|"
+    r"(?:beware|avoid) (?:of )?)\b"
+)
 _SECRET = r"(?:otp|one[ -]time (?:password|passcode|code)|pin|cvv|password|security code)\b"
 _REQUEST = re.compile(r"\b(?:tell|send|share|give|read|provide|repeat|confirm|enter|type|disclose)\s+(?:(?:to|with)\s+me\s+|me\s+|out\s+|back\s+|please\s+)*(?:your|the|that|my)\s+(?:account\s+|card\s+)?" + _SECRET + r"|\b(?:what(?:'s| is)|i need|i require)\s+your\s+" + _SECRET)
 _SIGNALS = {
